@@ -1,0 +1,12 @@
+# Local SQLite database files (created at runtime, never committed)
+*.db
+*.db-wal
+*.db-shm
+
+# Compiled binaries from `go build ./cmd/...`
+/server
+/ingest
+
+# Go workspace file (local only)
+go.work
+go.work.sum
