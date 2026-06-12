@@ -88,6 +88,7 @@ var (
 	ErrInsufficientFunds = errors.New("insufficient funds")
 	ErrInvalidKind       = errors.New("invalid transaction kind")
 	ErrInvalidPoints     = errors.New("points must be positive")
+	ErrInvalidAmount     = errors.New("amount must be non-zero")
 )
 
 // Store is the persistence contract, defined here at the point of consumption so
@@ -107,6 +108,10 @@ var (
 type Store interface {
 	CreateAccount(ctx context.Context, a Account) error
 	GetAccount(ctx context.Context, id string) (Account, error)
+	// UpdateAccount updates an account's mutable fields (currently just name;
+	// account_id is the identity and balance is ledger-controlled). It returns
+	// ErrAccountNotFound if no such account exists.
+	UpdateAccount(ctx context.Context, accountID, name string) (Account, error)
 	ApplyTransaction(ctx context.Context, tx Transaction) (Result, error)
 	// Adjust applies an admin balance change (amount may be negative) as an
 	// 'adjust' ledger entry. It is keyed by ref for idempotency, just like
