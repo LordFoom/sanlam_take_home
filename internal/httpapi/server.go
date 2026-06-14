@@ -38,6 +38,7 @@ func (s *Server) routes() {
 	s.mux.HandleFunc("PUT /accounts/{id}/role", s.protected(s.handleSetRole))
 	s.mux.HandleFunc("POST /accounts/{id}/transactions", s.protected(s.handleTransaction))
 	s.mux.HandleFunc("POST /accounts/{id}/adjustments", s.protected(s.handleAdjust))
+	s.mux.HandleFunc("POST /admin/ingest", s.protected(s.handleIngest))
 }
 
 // authedHandler is a handler that runs only after authentication, receiving the
