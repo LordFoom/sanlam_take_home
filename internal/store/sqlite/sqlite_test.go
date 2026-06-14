@@ -1,8 +1,11 @@
 package sqlite
 
 import (
+	"io/fs"
 	"path/filepath"
 	"testing"
+
+	"LordFoom/points-wallet/migrations"
 )
 
 // TestOpenAppliesSchema verifies a fresh database gets the full schema and the
@@ -24,8 +27,8 @@ func TestOpenAppliesSchema(t *testing.T) {
 	if err := st.db.QueryRow(`SELECT count(*) FROM schema_migrations`).Scan(&applied); err != nil {
 		t.Fatalf("count schema_migrations: %v", err)
 	}
-	if applied != 1 {
-		t.Errorf("applied migrations = %d, want 1", applied)
+	if want := migrationCount(t); applied != want {
+		t.Errorf("applied migrations = %d, want %d", applied, want)
 	}
 }
 
@@ -50,8 +53,8 @@ func TestMigrateIsIdempotent(t *testing.T) {
 	if err := st2.db.QueryRow(`SELECT count(*) FROM schema_migrations`).Scan(&applied); err != nil {
 		t.Fatalf("count schema_migrations: %v", err)
 	}
-	if applied != 1 {
-		t.Errorf("after reopen, applied migrations = %d, want 1", applied)
+	if want := migrationCount(t); applied != want {
+		t.Errorf("after reopen, applied migrations = %d, want %d", applied, want)
 	}
 }
 
@@ -65,4 +68,15 @@ func openTemp(t *testing.T) *Store {
 	}
 	t.Cleanup(func() { st.Close() })
 	return st
+}
+
+// migrationCount returns how many *.sql migrations are embedded, so the migration
+// tests stay correct as migrations are added.
+func migrationCount(t *testing.T) int {
+	t.Helper()
+	names, err := fs.Glob(migrations.FS, "*.sql")
+	if err != nil {
+		t.Fatalf("glob migrations: %v", err)
+	}
+	return len(names)
 }

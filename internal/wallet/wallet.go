@@ -35,6 +35,7 @@ type Account struct {
 	AccountID string    `json:"account_id"`
 	Name      string    `json:"name"`
 	Balance   int64     `json:"balance"`
+	Role      string    `json:"role"` // access-control role; values defined by package auth
 	CreatedAt time.Time `json:"created_at"`
 }
 
@@ -89,6 +90,7 @@ var (
 	ErrInvalidKind       = errors.New("invalid transaction kind")
 	ErrInvalidPoints     = errors.New("points must be positive")
 	ErrInvalidAmount     = errors.New("amount must be non-zero")
+	ErrInvalidRole       = errors.New("invalid role")
 )
 
 // Store is the persistence contract, defined here at the point of consumption so
@@ -112,6 +114,11 @@ type Store interface {
 	// account_id is the identity and balance is ledger-controlled). It returns
 	// ErrAccountNotFound if no such account exists.
 	UpdateAccount(ctx context.Context, accountID, name string) (Account, error)
+	// SetAccountRole sets an account's access-control role (an admin operation).
+	// Role values are defined by package auth ("member", "admin"). Returns
+	// ErrAccountNotFound if the account does not exist, or ErrInvalidRole for an
+	// unknown role.
+	SetAccountRole(ctx context.Context, accountID, role string) (Account, error)
 	ApplyTransaction(ctx context.Context, tx Transaction) (Result, error)
 	// Adjust applies an admin balance change (amount may be negative) as an
 	// 'adjust' ledger entry. It is keyed by ref for idempotency, just like
