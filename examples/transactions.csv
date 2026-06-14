@@ -1,0 +1,4 @@
+ref,account_id,kind,points,occurred_at
+batch-1,member-123,earn,200,2024-06-01T10:00:00Z
+batch-2,member-456,earn,75,2024-06-01T10:05:00Z
+batch-3,member-123,spend,50,2024-06-01T11:00:00Z
