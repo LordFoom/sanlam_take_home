@@ -6,6 +6,7 @@
 # Compiled binaries from `go build ./cmd/...`
 /server
 /ingest
+/mint
 
 # Go workspace file (local only)
 go.work
