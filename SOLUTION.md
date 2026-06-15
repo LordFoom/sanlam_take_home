@@ -181,13 +181,21 @@ the endpoint keeps bulk loading inside the access model.
 
 ## 10. Testing strategy
 
-- Real-SQLite **integration tests** (`t.TempDir()`) for the invariants — real
-  constraints and transactions, no Docker.
-- **Concurrency tests under `-race`** for the safety properties.
+A mix of unit and integration tests, split by what each layer needs:
+
+- **Unit tests** for pure logic with no database dependency: `wallet` (types, JSON
+  wire format) and `auth` (token issue/verify/expiry, the authorization matrix).
+- **Integration tests against real SQLite** (`t.TempDir()`) for everything that
+  rests on the invariants: the `store/sqlite` layer, the `httpapi` handlers (driven
+  through stdlib `httptest` against a real store, end-to-end), and most of `ingest`.
+  Real SQLite is in-process and needs no Docker, so these run in milliseconds.
+- **Concurrency tests under `-race`** for the safety properties (e.g. concurrent
+  over-spend accepts exactly the affordable count and never goes negative).
 - A reusable **`assertReconciled`** helper (`balance == SUM(amount)`), used only in
   balance-changing tests and never in the runtime hot path.
-- HTTP and ingest: stdlib `httptest` and small **hand-written fakes** (the
-  interfaces make this trivial) instead of a mocking framework.
+- **Hand-written fakes** only where a real DB adds nothing — e.g. `ingest`'s
+  malformed-row test uses a fake Applier to assert audit behaviour. No mocking
+  framework; the small interfaces make fakes trivial.
 
 ## 11. Trade-offs at a glance
 
