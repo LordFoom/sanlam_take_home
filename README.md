@@ -19,7 +19,7 @@ Go with a SQLite database that persists across restarts.
 Clone the repository and build:
 
 ```sh
-git clone <repository-url>
+git clone https://github.com/LordFoom/sanlam_take_home.git
 cd sanlam_take_home
 go build ./...
 ```
@@ -57,11 +57,11 @@ The server signs and verifies tokens with a shared secret, so **`mint` and
 ```sh
 # 1. Mint tokens. `mint` provisions the account + role in the DB (creating the
 #    account if needed) and prints a signed bearer token.
-go run ./cmd/mint   -db wallet.db -secret dev-secret -account ops        -role admin
-go run ./cmd/mint   -db wallet.db -secret dev-secret -account member-123 -role member -name Rina
+go run ./cmd/mint   -db wallet.db -secret demo-secret -account ops        -role admin
+go run ./cmd/mint   -db wallet.db -secret demo-secret -account member-123 -role member -name Rina
 
 # 2. Start the API.
-go run ./cmd/server -db wallet.db -secret dev-secret -addr 127.0.0.1:8080
+go run ./cmd/server -db wallet.db -secret demo-secret -addr 127.0.0.1:8080
 ```
 
 `server` flags: `-db` (database file), `-addr` (listen address), `-secret` (or the
@@ -116,8 +116,8 @@ bad request, `401` unauthorized, `403` forbidden, `404` not found, `409` conflic
 ### Example session
 
 ```sh
-ADMIN=$(go run ./cmd/mint  -secret dev-secret -account ops        -role admin)
-MEMBER=$(go run ./cmd/mint -secret dev-secret -account member-123 -role member -name Rina)
+ADMIN=$(go run ./cmd/mint  -secret demo-secret -account ops        -role admin)
+MEMBER=$(go run ./cmd/mint -secret demo-secret -account member-123 -role member -name Rina)
 BASE=http://127.0.0.1:8080
 
 # Member reads own balance
