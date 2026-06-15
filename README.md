@@ -36,6 +36,9 @@ go test ./... -race      # with the race detector (used for the concurrency test
 go test ./internal/wallet -run TestKindValid   # a single test
 ```
 
+> Note: the race detector links a C runtime, so `-race` requires cgo and a C
+> compiler — unlike the normal `CGO_ENABLED=0` build.
+
 ## Try it (one command)
 
 The fastest way to see everything end-to-end:
@@ -64,12 +67,15 @@ go run ./cmd/mint   -db wallet.db -secret demo-secret -account member-123 -role 
 go run ./cmd/server -db wallet.db -secret demo-secret -addr 127.0.0.1:8080
 ```
 
-`server` flags: `-db` (database file), `-addr` (listen address), `-secret` (or the
-`WALLET_SECRET` env var), `-token-ttl`.
+`server` flags: `-db` (database file), `-addr` (listen address — defaults to `:8080`;
+`127.0.0.1:8080` keeps it local-only), `-secret` (or the `WALLET_SECRET` env var).
 
 ### Tokens & roles
 
-Tokens are minted out-of-band and sent as `Authorization: Bearer <token>`. Two roles:
+Tokens are minted out-of-band and sent as `Authorization: Bearer <token>`. They are
+HMAC-signed and **carry an expiry** — set at mint time with `mint -token-ttl`
+(default 1 hour). A missing, invalid, or expired token is rejected with `401`. Two
+roles:
 
 - **member** — read/write their own account, update their own name.
 - **admin** — any account, adjustments, account management, batch ingest.
@@ -108,6 +114,11 @@ All endpoints require `Authorization: Bearer <token>`.
 | POST | `/accounts/{id}/transactions` | owner / admin | `{ref, kind, points, occurred_at?}` |
 | POST | `/accounts/{id}/adjustments` | admin | `{ref, amount, reason?}` |
 | POST | `/admin/ingest` | admin | CSV body |
+
+`transactions` carry a positive `points` magnitude, with `kind` giving the direction
+(earn/spend). `adjustments` take a **signed** `amount` (may be negative) and are
+**admin-only** — a member cannot adjust even their own balance. Every operation is
+ref-idempotent: a repeated `ref` is a no-op `duplicate`.
 
 Status codes: `200` ok (including the idempotent duplicate), `201` created, `400`
 bad request, `401` unauthorized, `403` forbidden, `404` not found, `409` conflict

@@ -79,6 +79,9 @@ status GET /accounts/ops "$MEMBER"
 hr "request without a token (401)"
 status GET /accounts/member-123 ""
 
+hr "member cannot adjust their own balance (403) — adjustments are admin-only"
+status POST /accounts/member-123/adjustments "$MEMBER" '{"ref":"x1","amount":10}'
+
 hr "admin applies an adjustment (-30)"
 show POST /accounts/member-123/adjustments "$ADMIN" '{"ref":"adj-1","amount":-30,"reason":"correction"}'
 
