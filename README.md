@@ -183,3 +183,11 @@ internal/
   ingest/        CSV parse/apply + summary
 migrations/      embedded SQL schema (applied at startup)
 ```
+
+## AI-assisted workflow
+
+This project was built with Claude Code (Opus), design-first and incrementally —
+each layer discussed, implemented, tested, and committed before the next.
+[`prompt_log.md`](prompt_log.md) is a chronological log of the prompts used (what was
+asked, and what each led to); `SOLUTION.md` §12 summarises the workflow and the
+decisions that were accepted, edited, or reversed.
