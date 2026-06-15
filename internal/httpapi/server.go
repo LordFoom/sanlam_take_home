@@ -94,7 +94,7 @@ func writeDomainError(w http.ResponseWriter, err error) {
 		writeError(w, http.StatusNotFound, err.Error())
 	case errors.Is(err, wallet.ErrAccountExists), errors.Is(err, wallet.ErrDuplicateRef):
 		writeError(w, http.StatusConflict, err.Error())
-	case errors.Is(err, wallet.ErrInsufficientFunds):
+	case errors.Is(err, wallet.ErrInsufficientPoints):
 		writeError(w, http.StatusUnprocessableEntity, err.Error())
 	case errors.Is(err, wallet.ErrInvalidKind),
 		errors.Is(err, wallet.ErrInvalidPoints),

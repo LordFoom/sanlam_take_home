@@ -40,8 +40,8 @@ func TestAdjustBelowZeroRejected(t *testing.T) {
 	mustCreate(t, st, "member-123", "Rina")
 
 	res, err := st.Adjust(ctx, "adj-1", "member-123", -10, "oops")
-	if !errors.Is(err, wallet.ErrInsufficientFunds) {
-		t.Fatalf("error = %v, want ErrInsufficientFunds", err)
+	if !errors.Is(err, wallet.ErrInsufficientPoints) {
+		t.Fatalf("error = %v, want ErrInsufficientPoints", err)
 	}
 	if res.Outcome != wallet.OutcomeRejected {
 		t.Errorf("outcome = %q, want rejected", res.Outcome)

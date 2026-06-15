@@ -79,7 +79,7 @@ func TestConcurrentSameRefAppliedOnce(t *testing.T) {
 }
 
 // TestConcurrentSpendsNeverGoNegative seeds a fixed balance, then fires more
-// spend attempts than the funds allow. The balance must never go negative and
+// spend attempts than the points allow. The balance must never go negative and
 // exactly the affordable number of spends may succeed.
 func TestConcurrentSpendsNeverGoNegative(t *testing.T) {
 	st := openTemp(t)
@@ -100,8 +100,8 @@ func TestConcurrentSpendsNeverGoNegative(t *testing.T) {
 			switch {
 			case err == nil && res.Outcome == wallet.OutcomeAccepted:
 				atomic.AddInt64(&accepted, 1)
-			case errors.Is(err, wallet.ErrInsufficientFunds):
-				// expected once funds run out
+			case errors.Is(err, wallet.ErrInsufficientPoints):
+				// expected once points run out
 			default:
 				t.Errorf("unexpected outcome=%v err=%v", res.Outcome, err)
 			}

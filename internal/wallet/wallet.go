@@ -86,7 +86,7 @@ var (
 	ErrAccountNotFound   = errors.New("account not found")
 	ErrAccountExists     = errors.New("account already exists")
 	ErrDuplicateRef      = errors.New("duplicate transaction ref")
-	ErrInsufficientFunds = errors.New("insufficient funds")
+	ErrInsufficientPoints = errors.New("insufficient points")
 	ErrInvalidKind       = errors.New("invalid transaction kind")
 	ErrInvalidPoints     = errors.New("points must be positive")
 	ErrInvalidAmount     = errors.New("amount must be non-zero")
@@ -101,7 +101,7 @@ var (
 //     one ref namespace) is applied at most once; re-submitting it yields
 //     OutcomeDuplicate and leaves the balance unchanged.
 //   - no negative balance: a spend or adjustment that would drop the balance
-//     below zero is rejected with ErrInsufficientFunds.
+//     below zero is rejected with ErrInsufficientPoints.
 //   - per-account serialization: concurrent applies to the same account keep
 //     the balance correct.
 //

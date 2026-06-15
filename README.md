@@ -46,7 +46,7 @@ The fastest way to see everything end-to-end:
 
 It builds the binaries, starts a throwaway server, mints tokens, and runs a
 scripted scenario — earn/spend, idempotent replay, access control (401/403),
-insufficient funds (422), admin adjustments, account creation, and reprocess-safe
+insufficient points (422), admin adjustments, account creation, and reprocess-safe
 batch ingestion — then tears down. A reference "test client" you can copy from.
 
 ## Running the service
@@ -111,7 +111,7 @@ All endpoints require `Authorization: Bearer <token>`.
 
 Status codes: `200` ok (including the idempotent duplicate), `201` created, `400`
 bad request, `401` unauthorized, `403` forbidden, `404` not found, `409` conflict
-(account exists), `422` insufficient funds.
+(account exists), `422` insufficient points.
 
 ### Example session
 
@@ -137,7 +137,7 @@ curl -X POST -H "Authorization: Bearer $MEMBER" \
 # Spend beyond balance -> 422
 curl -i -X POST -H "Authorization: Bearer $MEMBER" \
   -d '{"ref":"tx-2","kind":"spend","points":999}' $BASE/accounts/member-123/transactions
-# HTTP/1.1 422 Unprocessable Entity -> {"error":"insufficient funds"}
+# HTTP/1.1 422 Unprocessable Entity -> {"error":"insufficient points"}
 
 # A member cannot read another account -> 403
 curl -i -H "Authorization: Bearer $MEMBER" $BASE/accounts/ops

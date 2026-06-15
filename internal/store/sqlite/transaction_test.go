@@ -35,14 +35,14 @@ func TestApplyEarnThenSpend(t *testing.T) {
 	assertReconciled(t, st)
 }
 
-func TestApplySpendInsufficientFunds(t *testing.T) {
+func TestApplySpendInsufficientPoints(t *testing.T) {
 	st := openTemp(t)
 	ctx := context.Background()
 	mustCreate(t, st, "member-123", "Rina")
 
 	res, err := st.ApplyTransaction(ctx, spend("tx-1", "member-123", 50))
-	if !errors.Is(err, wallet.ErrInsufficientFunds) {
-		t.Fatalf("error = %v, want ErrInsufficientFunds", err)
+	if !errors.Is(err, wallet.ErrInsufficientPoints) {
+		t.Fatalf("error = %v, want ErrInsufficientPoints", err)
 	}
 	if res.Outcome != wallet.OutcomeRejected {
 		t.Errorf("outcome = %q, want rejected", res.Outcome)

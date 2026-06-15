@@ -50,7 +50,7 @@ func TestTransactionForbiddenForOtherAccount(t *testing.T) {
 	}
 }
 
-func TestTransactionInsufficientFunds(t *testing.T) {
+func TestTransactionInsufficientPoints(t *testing.T) {
 	srv, a, st := newTestServer(t)
 	seed(t, st, "member-123", "Rina")
 	member := mint(t, a, auth.RoleMember, "member-123")

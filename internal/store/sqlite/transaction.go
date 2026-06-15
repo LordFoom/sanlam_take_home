@@ -77,7 +77,7 @@ func (s *Store) applyLedger(
 	newBalance := balance + amount
 	if newBalance < 0 {
 		dbtx.Rollback()
-		return s.rejectNoTx(ctx, ref, accountID, "insufficient funds", wallet.ErrInsufficientFunds)
+		return s.rejectNoTx(ctx, ref, accountID, "insufficient points", wallet.ErrInsufficientPoints)
 	}
 
 	if occurredAt.IsZero() {
