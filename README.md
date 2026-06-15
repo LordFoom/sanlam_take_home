@@ -7,6 +7,10 @@ Go with a SQLite database that persists across restarts.
 > See `SOLUTION.md` for design rationale and trade-offs, and `CLAUDE.md` for the
 > architecture and conventions.
 
+## Demo
+
+📹 **[Watch the walkthrough](https://drive.google.com/file/d/1ksGbIHUooEOpy9HnDhJ9T4m4HQ7V6rPG/view?usp=sharing)** — a voice-over tour of the architecture, key design decisions, and the wallet running end-to-end.
+
 ## Prerequisites
 
 - **Go 1.26 or newer** (the version declared in `go.mod`).
